@@ -1,18 +1,22 @@
-/* Karanlık Mod (Siyah & Turuncu) */
+/* Karanlık Mod (Kış Gece Mavisi, Kar Beyazı & Sıcak Balkabağı Turuncusu) */
 :root[data-theme="dark"] {
-    --bg: #09090b;
-    --bg-alt: #121216;
-    --surface: #18181d;
-    --border: #27272f;
-    --text: #f4f4f5;
-    --text-muted: #a1a1aa;
-    --accent: #ff6b00;
-    --accent-hover: #ff8533;
-    --accent-soft: rgba(255, 107, 0, 0.14);
-    --header-bg: rgba(9, 9, 11, 0.85);
+    --bg: #0b192c;
+    --bg-alt: #112540;
+    --surface: rgba(21, 44, 74, 0.85);
+    --border: #2b4c75;
+    --text: #f0f9ff;
+    --text-muted: #bae6fd;
+    --accent: #ff7a18;
+    --accent-hover: #ff9447;
+    --accent-soft: rgba(255, 122, 24, 0.18);
+    --header-bg: rgba(11, 25, 44, 0.85);
+    --snow-color: #ffffff;
+    --hill-back: #cbd5e1;
+    --hill-front: #f1f5f9;
+    --footer-text: #334155;
 }
 
-/* Aydınlık Mod (Beyaz & Turuncu) */
+/* Aydınlık Mod (Beyaz & Turuncu + Kış Karı) */
 :root[data-theme="light"] {
     --bg: #ffffff;
     --bg-alt: #fff7ed;
@@ -24,6 +28,10 @@
     --accent-hover: #c2410c;
     --accent-soft: rgba(234, 88, 12, 0.1);
     --header-bg: rgba(255, 255, 255, 0.9);
+    --snow-color: #7dd3fc;
+    --hill-back: #e2e8f0;
+    --hill-front: #f1f5f9;
+    --footer-text: #52525b;
 }
 
 * {
@@ -41,13 +49,44 @@ body {
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.65;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
 }
 
 .container {
     max-width: 1080px;
     margin: 0 auto;
     padding: 0 1.5rem;
+}
+
+/* Tüm Temalarda Aktif Kar Yağışı */
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: var(--snow-color);
+    user-select: none;
+    animation: snowfall linear infinite;
+    transition: color 0.35s ease;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px) translateX(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(50vh) translateX(20px) rotate(180deg);
+    }
+    100% {
+        transform: translateY(105vh) translateX(-15px) rotate(360deg);
+    }
 }
 
 /* Üst Menü */
@@ -64,13 +103,16 @@ header {
 .navbar {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 1rem 1.5rem;
+    padding: 0.9rem 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
     font-size: 1.25rem;
     font-weight: 800;
     color: var(--text);
@@ -85,19 +127,19 @@ header {
 .nav-right {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.2rem;
 }
 
 .nav-links {
     list-style: none;
     display: flex;
-    gap: 1.5rem;
+    gap: 1.4rem;
 }
 
 .nav-links a {
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 500;
     transition: color 0.2s;
 }
@@ -106,24 +148,42 @@ header {
     color: var(--accent);
 }
 
-.theme-btn {
+/* Sağ Üst Dil & Tema Butonları */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.control-btn {
     background: var(--surface);
     border: 1px solid var(--border);
     color: var(--text);
-    width: 40px;
-    height: 40px;
+    height: 38px;
     border-radius: 10px;
     cursor: pointer;
-    font-size: 1.1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: border-color 0.2s, transform 0.2s;
+    transition: border-color 0.2s, transform 0.2s, color 0.2s;
 }
 
-.theme-btn:hover {
+.control-btn:hover {
     border-color: var(--accent);
+    color: var(--accent);
     transform: scale(1.05);
+}
+
+.lang-btn {
+    padding: 0 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.theme-btn {
+    width: 38px;
+    font-size: 1.05rem;
 }
 
 /* Giriş (Hero) */
@@ -141,8 +201,8 @@ header {
     top: -120px;
     left: 50%;
     transform: translateX(-50%);
-    width: 650px;
-    height: 400px;
+    width: 680px;
+    height: 420px;
     background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
     pointer-events: none;
 }
@@ -155,7 +215,7 @@ header {
 
 .status-badge {
     display: inline-block;
-    padding: 0.45rem 1.1rem;
+    padding: 0.45rem 1.15rem;
     background: var(--accent-soft);
     color: var(--accent);
     border: 1px solid var(--accent);
@@ -350,7 +410,7 @@ header {
     font-size: 0.95rem;
 }
 
-/* Programlar & Zaman Çizelgesi */
+/* Zaman Çizelgesi */
 .timeline {
     max-width: 780px;
     margin: 0 auto;
@@ -473,18 +533,81 @@ header {
     font-size: 0.9rem;
 }
 
+/* Balkabakları & Meşe Palamutları Zemin Sahnesi */
+.nature-scene {
+    width: 100%;
+    line-height: 0;
+    margin-top: -1rem;
+    overflow: hidden;
+}
+
+.ground-svg {
+    width: 100%;
+    height: 145px;
+    display: block;
+}
+
+.hill-back {
+    fill: var(--hill-back);
+    transition: fill 0.35s ease;
+}
+
+.hill-front {
+    fill: var(--hill-front);
+    transition: fill 0.35s ease;
+}
+
+/* Sağ Alt Kardan Adam */
+.snowman-widget {
+    position: fixed;
+    right: 18px;
+    bottom: 16px;
+    z-index: 950;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.snowman-widget:hover {
+    transform: translateY(-5px) rotate(-3deg);
+}
+
+.snowman-bubble {
+    position: absolute;
+    bottom: 102px;
+    right: 4px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--accent);
+    padding: 0.5rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.snowman-bubble.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* Alt Bilgi */
 footer {
     text-align: center;
-    padding: 1.8rem;
-    border-top: 1px solid var(--border);
-    color: var(--text-muted);
+    padding: 1.4rem;
+    background: var(--hill-front);
+    color: var(--footer-text);
     font-size: 0.9rem;
+    transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 footer span {
     color: var(--accent);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 /* Mobil Uyum */
@@ -494,5 +617,12 @@ footer span {
     }
     .about-grid {
         grid-template-columns: 1fr;
+    }
+    .snowman-svg {
+        width: 58px;
+        height: 74px;
+    }
+    .ground-svg {
+        height: 110px;
     }
 }
